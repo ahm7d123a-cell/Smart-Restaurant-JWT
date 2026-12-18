@@ -1,0 +1,53 @@
+<main class="customer-page">
+  <div class="customer-heading">
+    <h2>Customers</h2>
+    <button class="add-customer-button" type="button" (click)="showCustomerForm = !showCustomerForm">+ Add Customer</button>
+  </div>
+
+  <form class="customer-form" *ngIf="showCustomerForm" (ngSubmit)="saveCustomer()" #customerForm="ngForm">
+    <h3 *ngIf="editCustomerId === null">Add Customer</h3>
+    <h3 *ngIf="editCustomerId !== null">Edit Customer</h3>
+
+    <div class="customer-form-fields">
+      <div>
+        <label for="firstName">First Name</label>
+        <input id="firstName" type="text" name="firstName" placeholder="First name" required [(ngModel)]="firstName">
+      </div>
+      <div>
+        <label for="lastName">Last Name</label>
+        <input id="lastName" type="text" name="lastName" placeholder="Last name" required [(ngModel)]="lastName">
+      </div>
+      <div>
+        <label for="phone">Phone</label>
+        <input id="phone" type="text" name="phone" placeholder="Phone number" required [(ngModel)]="phone">
+      </div>
+    </div>
+
+    <div class="customer-form-actions">
+      <button class="customer-save-button" type="submit" [disabled]="customerForm.invalid">
+        <span *ngIf="editCustomerId === null">Save</span>
+        <span *ngIf="editCustomerId !== null">Update</span>
+      </button>
+      <button class="customer-cancel-button" type="button" (click)="clearForm()">Cancel</button>
+    </div>
+  </form>
+
+  <p class="customer-loading" *ngIf="loading">Loading customers...</p>
+  <p class="customer-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+  <ul class="customer-grid" *ngIf="!loading && !errorMessage">
+    <li class="customer-card" *ngFor="let customer of customers">
+      <div class="customer-avatar">{{ customer.firstName.charAt(0).toUpperCase() }}</div>
+      <div class="customer-details">
+        <h3>{{ customer.firstName }} {{ customer.lastName }}</h3>
+        <p>Customer ID: {{ customer.id }}</p>
+        <p>Phone: {{ customer.phone }}</p>
+        <div class="customer-actions">
+          <button class="customer-edit-button" type="button" (click)="editCustomer(customer)">Edit</button>
+          <button class="customer-delete-button" type="button" (click)="deleteCustomer(customer.id)">Delete</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <p class="customer-empty" *ngIf="!loading && !errorMessage && customers.length === 0">No customers found.</p>
+</main>

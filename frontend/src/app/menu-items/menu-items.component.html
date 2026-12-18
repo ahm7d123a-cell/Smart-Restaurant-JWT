@@ -1,0 +1,70 @@
+<main class="menu-page">
+  <div class="menu-heading">
+    <h2>Menu Items</h2>
+    <button *ngIf="authService.hasAdminAccess()" class="add-menu-button" type="button" (click)="showMenuItemForm = !showMenuItemForm">
+      + Add Menu Item
+    </button>
+  </div>
+
+  <form class="menu-form" *ngIf="showMenuItemForm && authService.hasAdminAccess()" (ngSubmit)="saveMenuItem()" #menuItemForm="ngForm">
+    <h3 *ngIf="editMenuItemId === null">Add Menu Item</h3>
+    <h3 *ngIf="editMenuItemId !== null">Edit Menu Item</h3>
+
+    <div class="menu-form-fields">
+      <div class="menu-form-field">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" placeholder="Menu item name" required [(ngModel)]="name">
+      </div>
+      <div class="menu-form-field">
+        <label for="description">Description</label>
+        <input id="description" type="text" name="description" placeholder="Short description" required [(ngModel)]="description">
+      </div>
+      <div class="menu-form-field">
+        <label for="category">Category</label>
+        <input id="category" type="text" name="category" placeholder="Category" required [(ngModel)]="category">
+      </div>
+      <div class="menu-form-field">
+        <label for="price">Price (EGP)</label>
+        <input id="price" type="number" name="price" placeholder="Price in EGP" required [(ngModel)]="price">
+      </div>
+    </div>
+
+    <div class="menu-form-actions">
+      <button class="save-button" type="submit" [disabled]="menuItemForm.invalid">
+        <span *ngIf="editMenuItemId === null">Save</span>
+        <span *ngIf="editMenuItemId !== null">Update</span>
+      </button>
+      <button class="cancel-button" type="button" (click)="clearForm()">Cancel</button>
+    </div>
+  </form>
+
+  <p class="loading-message" *ngIf="loading">Loading menu items...</p>
+  <p class="error-message" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <ul class="menu-grid" *ngIf="!loading && !errorMessage">
+    <li class="menu-card" *ngFor="let item of menuItems">
+      <div class="menu-image">
+        <img *ngIf="getImageForItem(item) as itemImage" [src]="itemImage" [alt]="item.name">
+      </div>
+
+      <div class="menu-details">
+        <h3>{{ item.name }}</h3>
+        <p class="menu-description">{{ item.description }}</p>
+        <p><span class="detail-label">Category</span> {{ item.category }}</p>
+        <p><span class="detail-label">ID</span> {{ item.id }}</p>
+        <p class="menu-price">EGP {{ item.price }}</p>
+        <span class="available-label" *ngIf="item.avilable">Available</span>
+        <span class="unavailable-label" *ngIf="!item.avilable">Unavailable</span>
+
+        <div class="menu-actions" *ngIf="authService.hasAdminAccess()">
+          <button class="edit-button" type="button" (click)="editMenuItem(item)">Edit</button>
+          <button class="delete-button" type="button" (click)="deleteMenuItem(item.id)">Delete</button>
+          <button class="available-button" type="button" (click)="changeAvailability(item.id, true)">Set Available</button>
+          <button class="unavailable-button" type="button" (click)="changeAvailability(item.id, false)">Set Unavailable</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <p class="empty-message" *ngIf="!loading && !errorMessage && menuItems.length === 0">No menu items found.</p>
+</main>

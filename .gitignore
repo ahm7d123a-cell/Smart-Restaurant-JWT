@@ -1,0 +1,34 @@
+# Secrets and environment-specific configuration
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Dependencies and generated build output
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+**/out-tsc/
+**/coverage/
+**/build/
+
+# IDE and local workspace settings
+**/.idea/
+**/.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Temporary files and logs
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.class
+.DS_Store
+Thumbs.db
+
+# Local agent instructions
+/backend/AGENTS.md

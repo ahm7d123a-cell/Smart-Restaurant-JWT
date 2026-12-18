@@ -1,0 +1,15 @@
+<nav class="restaurant-navbar" *ngIf="showNavigation()">
+  <div class="navbar-brand">
+    <img src="/assets/images/logo/smart-restaurant-logo.svg" alt="">
+    <span class="site-title">Smart Restaurant</span>
+  </div>
+  <div class="navbar-links">
+    <a *ngIf="authService.hasAdminAccess()" routerLink="/customers" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Customers</a>
+    <a *ngIf="authService.hasAdminAccess()" routerLink="/tables" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Restaurant Tables</a>
+    <a *ngIf="authService.canViewMenuItems()" routerLink="/menu" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Menu Items</a>
+    <a routerLink="/orders" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Orders</a>
+    <a routerLink="/order-items" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Order Items</a>
+  </div>
+  <button class="logout-button" type="button" (click)="logout()">Logout</button>
+</nav>
+<router-outlet></router-outlet>

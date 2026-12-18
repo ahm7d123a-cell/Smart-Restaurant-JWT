@@ -1,0 +1,115 @@
+<main class="orders-page">
+  <div class="orders-heading">
+    <h2>Orders</h2>
+    <button class="new-order-button" type="button" (click)="showCreateOrderForm = !showCreateOrderForm">
+      + New Order
+    </button>
+  </div>
+
+  <form class="order-search-card" (ngSubmit)="searchCustomerOrders()" #customerOrdersForm="ngForm">
+    <div class="order-search-field">
+      <label for="searchCustomerId">Customer ID</label>
+      <input id="searchCustomerId" type="number" name="searchCustomerId" placeholder="Enter customer ID" required [(ngModel)]="searchCustomerId">
+    </div>
+    <div class="order-search-actions">
+      <button type="submit" [disabled]="customerOrdersForm.invalid">Search</button>
+      <button class="show-all-button" type="button" (click)="showAllOrders()">Show All Orders</button>
+    </div>
+  </form>
+
+  <form class="order-form-card" *ngIf="showCreateOrderForm" (ngSubmit)="createOrder()" #orderForm="ngForm">
+    <h3>Create Order</h3>
+    <div class="order-form-fields">
+      <div>
+        <label for="customerId">Customer ID</label>
+        <input id="customerId" type="number" name="customerId" placeholder="Enter customer ID" required [(ngModel)]="customerId">
+      </div>
+      <div>
+        <label for="restaurantTablesId">Restaurant Table ID</label>
+        <input id="restaurantTablesId" type="number" name="restaurantTablesId" placeholder="Enter table ID" required [(ngModel)]="restaurantTablesId">
+      </div>
+    </div>
+    <div class="order-form-actions">
+      <button type="submit" [disabled]="orderForm.invalid">Save Order</button>
+      <button class="cancel-order-button" type="button" (click)="cancelCreateOrder()">Cancel</button>
+    </div>
+  </form>
+
+  <form class="order-form-card" *ngIf="editOrderId !== null" (ngSubmit)="saveOrder()" #editOrderForm="ngForm">
+    <h3>Edit Order #{{ editOrderId }}</h3>
+    <div class="order-form-fields">
+      <div>
+        <label for="editCustomerId">Customer ID</label>
+        <input id="editCustomerId" type="number" name="editCustomerId" placeholder="Enter customer ID" required [(ngModel)]="editCustomerId">
+      </div>
+      <div>
+        <label>Assigned Restaurant Table ID</label>
+        <p class="assigned-table-id">{{ editRestaurantTablesId }} (cannot be changed)</p>
+      </div>
+      <div>
+        <label>Current Status</label>
+        <p class="assigned-table-id">{{ editStatus }} (change status below)</p>
+      </div>
+    </div>
+    <div class="order-form-actions">
+      <button type="submit" [disabled]="editOrderForm.invalid">Update Order</button>
+      <button class="cancel-order-button" type="button" (click)="cancelEditing()">Cancel Editing</button>
+    </div>
+  </form>
+
+  <form class="order-status-card" (ngSubmit)="updateOrderStatus(statusOrderId)" #statusForm="ngForm">
+    <h3>Update Order Status</h3>
+    <div class="order-form-fields">
+      <div>
+        <label for="statusOrderId">Order ID</label>
+        <input id="statusOrderId" type="number" name="statusOrderId" placeholder="Enter order ID" required [(ngModel)]="statusOrderId">
+      </div>
+      <div>
+        <label for="newStatus">Status</label>
+        <input id="newStatus" type="text" name="newStatus" placeholder="Enter existing status" required [(ngModel)]="newStatus">
+      </div>
+    </div>
+    <div class="order-form-actions">
+      <button type="submit" [disabled]="statusForm.invalid">Update Status</button>
+    </div>
+  </form>
+
+  <p class="orders-loading" *ngIf="loading">Loading orders...</p>
+  <p class="orders-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <section class="pagination-section" *ngIf="pageResult">
+    <p class="order-count">Total orders: {{ pageResult.totalElements }}</p>
+    <div class="pagination-controls">
+      <button type="button" (click)="previousPage()" [disabled]="pageResult.first">Previous</button>
+      <span>Page {{ pageResult.number + 1 }} of {{ pageResult.totalPages }}</span>
+      <button type="button" (click)="nextPage()" [disabled]="pageResult.last">Next</button>
+    </div>
+    <p class="orders-empty" *ngIf="pageResult.totalElements === 0">No orders found for this customer.</p>
+  </section>
+
+  <p class="order-count all-order-count" *ngIf="!pageResult && !loading && !errorMessage">Total orders: {{ orders.length }}</p>
+
+  <ul class="order-grid" *ngIf="!loading && !errorMessage && orders.length > 0">
+    <li class="order-card" *ngFor="let order of orders">
+      <h3>Order #{{ order.id }}</h3>
+      <p>Customer ID: {{ order.customerId }}</p>
+      <p>Restaurant Table ID: {{ order.restaurantTablesId }}</p>
+      <p class="order-status-line">
+        <span class="order-status pending-status" *ngIf="order.status === 'Pending'">{{ order.status }}</span>
+        <span class="order-status preparing-status" *ngIf="order.status === 'Preparing'">{{ order.status }}</span>
+        <span class="order-status completed-status" *ngIf="order.status === 'Completed'">{{ order.status }}</span>
+        <span class="order-status cancelled-status" *ngIf="order.status === 'Cancelled'">{{ order.status }}</span>
+        <span class="order-status neutral-status" *ngIf="order.status !== 'Pending' && order.status !== 'Preparing' && order.status !== 'Completed' && order.status !== 'Cancelled'">{{ order.status }}</span>
+      </p>
+      <hr class="order-divider">
+      <p class="order-price-label">Total Price</p>
+      <p class="order-total-price">{{ order.totalPrice }} EGP</p>
+      <div class="order-card-actions">
+        <button class="order-edit-button" type="button" (click)="editOrder(order)">Edit Order</button>
+        <button class="order-delete-button" type="button" (click)="deleteOrder(order.id)">Delete Order</button>
+      </div>
+    </li>
+  </ul>
+
+  <p class="orders-empty" *ngIf="!loading && !errorMessage && orders.length === 0 && !pageResult">No orders found.</p>
+</main>

@@ -1,0 +1,65 @@
+<main class="order-items-page">
+  <div class="order-items-heading">
+    <h2>Order Items</h2>
+    <button class="add-order-item-button" type="button" [disabled]="editOrderItemId !== null" (click)="showAddForm = !showAddForm">
+      + Add Order Item
+    </button>
+  </div>
+
+  <form class="order-item-form" *ngIf="showAddForm && editOrderItemId === null" (ngSubmit)="saveOrderItem()" #orderItemForm="ngForm">
+    <h3>Add Order Item</h3>
+    <div class="order-item-form-fields">
+      <div>
+        <label for="ordersId">Order ID</label>
+        <input id="ordersId" type="number" name="ordersId" placeholder="Enter order ID" required [(ngModel)]="ordersId">
+      </div>
+      <div>
+        <label for="menuItemsId">Menu Item ID</label>
+        <input id="menuItemsId" type="number" name="menuItemsId" placeholder="Enter menu item ID" required [(ngModel)]="menuItemsId">
+      </div>
+      <div>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" name="quantity" placeholder="Enter quantity" required [(ngModel)]="quantity">
+      </div>
+    </div>
+    <div class="order-item-form-actions">
+      <button type="submit" [disabled]="orderItemForm.invalid">Save</button>
+      <button class="order-item-cancel-button" type="button" (click)="clearForm()">Cancel</button>
+    </div>
+  </form>
+
+  <form class="order-item-form edit-order-item-form" *ngIf="editOrderItemId !== null" (ngSubmit)="updateQuantity()" #editItemForm="ngForm">
+    <h3>Edit Order Item Quantity</h3>
+    <p>Order ID: {{ ordersId }} | Menu Item ID: {{ menuItemsId }}</p>
+    <div class="order-item-form-fields">
+      <div>
+        <label for="editQuantity">Quantity</label>
+        <input id="editQuantity" type="number" name="editQuantity" placeholder="Enter quantity" required [(ngModel)]="quantity">
+      </div>
+    </div>
+    <div class="order-item-form-actions">
+      <button type="submit" [disabled]="editItemForm.invalid">Update</button>
+      <button class="order-item-cancel-button" type="button" (click)="clearForm()">Cancel</button>
+    </div>
+  </form>
+
+  <p class="order-items-loading" *ngIf="loading">Loading order items...</p>
+  <p class="order-items-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+  <ul class="order-item-grid" *ngIf="!loading && !errorMessage && orderItems.length > 0">
+    <li class="order-item-card" *ngFor="let item of orderItems">
+      <h3>Order Item #{{ item.id }}</h3>
+      <p>Order ID: {{ item.ordersId }}</p>
+      <p>Menu Item ID: {{ item.menuItemsId }}</p>
+      <p class="order-item-quantity">Quantity: <strong>{{ item.quantity }}</strong></p>
+      <p>Unit Price: {{ item.unitPrice }} EGP</p>
+      <p class="order-item-subtotal">Subtotal: {{ item.quantity * item.unitPrice }} EGP</p>
+      <div class="order-item-actions">
+        <button type="button" (click)="editQuantity(item)">Edit Quantity</button>
+        <button class="order-item-delete-button" type="button" (click)="deleteOrderItem(item.id)">Delete</button>
+      </div>
+    </li>
+  </ul>
+
+  <p class="order-items-empty" *ngIf="!loading && !errorMessage && orderItems.length === 0">No order items found.</p>
+</main>

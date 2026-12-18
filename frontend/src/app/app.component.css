@@ -1,0 +1,23 @@
+.restaurant-navbar { display: flex; align-items: center; gap: 22px; min-height: 76px; padding: 12px 26px; background: #121212; border-bottom: 1px solid #D4AF37; }
+.navbar-brand { display: flex; flex: 0 0 auto; align-items: center; gap: 11px; }
+.navbar-brand img { display: block; width: 48px; height: 48px; }
+.site-title { color: #D4AF37; font-family: Georgia, serif; font-size: 22px; font-weight: bold; white-space: nowrap; }
+.navbar-links { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px 8px; }
+.navbar-links a { display: inline-block; padding: 9px 10px 7px; border-bottom: 2px solid transparent; border-radius: 4px 4px 0 0; color: #F5F0E8; text-decoration: none; white-space: nowrap; }
+.navbar-links a:hover { background: #262626; color: #D4AF37; }
+.navbar-links a.active-link { border-bottom-color: #D4AF37; color: #D4AF37; }
+.restaurant-navbar .logout-button { flex: 0 0 auto; margin: 0; padding: 10px 16px; border: 1px solid #D4AF37; border-radius: 7px; background: #D4AF37; color: #121212; font: bold 15px Arial, sans-serif; cursor: pointer; }
+.restaurant-navbar .logout-button:hover { background: #E5C55A; }
+@media (max-width: 1050px) {
+  .restaurant-navbar { flex-wrap: wrap; gap: 10px 16px; }
+  .navbar-brand { margin-right: auto; }
+  .navbar-links { order: 3; flex-basis: 100%; justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .restaurant-navbar { padding: 12px 14px; }
+  .navbar-brand img { width: 42px; height: 42px; }
+  .site-title { font-size: 19px; }
+  .navbar-links { gap: 4px; }
+  .navbar-links a { padding: 8px 7px 6px; font-size: 14px; }
+  .restaurant-navbar .logout-button { padding: 9px 12px; }
+}

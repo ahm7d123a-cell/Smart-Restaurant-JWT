@@ -1,0 +1,57 @@
+<main class="table-page">
+  <div class="table-heading">
+    <h2>Restaurant Tables</h2>
+    <button class="add-table-button" type="button" (click)="showTableForm = !showTableForm">+ Add Table</button>
+  </div>
+
+  <form class="table-form" *ngIf="showTableForm" (ngSubmit)="saveTable()" #tableForm="ngForm">
+    <h3 *ngIf="editTableId === null">Add Restaurant Table</h3>
+    <h3 *ngIf="editTableId !== null">Edit Restaurant Table</h3>
+
+    <div class="table-form-fields">
+      <div>
+        <label for="tableNumber">Table Number</label>
+        <input id="tableNumber" type="number" name="tableNumber" placeholder="Enter table number" required [(ngModel)]="tableNumber">
+      </div>
+      <div>
+        <label for="capacity">Capacity</label>
+        <input id="capacity" type="number" name="capacity" placeholder="Number of seats" required [(ngModel)]="capacity">
+      </div>
+    </div>
+
+    <div class="table-form-actions">
+      <button class="table-save-button" type="submit" [disabled]="tableForm.invalid">
+        <span *ngIf="editTableId === null">Save</span>
+        <span *ngIf="editTableId !== null">Update</span>
+      </button>
+      <button class="table-cancel-button" type="button" (click)="clearForm()">Cancel</button>
+    </div>
+  </form>
+
+  <p class="table-loading" *ngIf="loading">Loading restaurant tables...</p>
+  <p class="table-error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+  <ul class="table-grid" *ngIf="!loading && !errorMessage">
+    <li class="table-card" *ngFor="let table of tables">
+      <div class="table-image">
+        <img [src]="getTableImage(table)" [alt]="'Restaurant table for ' + table.capacity + ' people'">
+      </div>
+
+      <div class="table-details">
+        <h3>Table {{ table.tableNumber }}</h3>
+        <p>Table ID: {{ table.id }}</p>
+        <p>Capacity: {{ table.capacity }} people</p>
+        <span class="table-status available-status" *ngIf="table.status === 'Available'">Available</span>
+        <span class="table-status occupied-status" *ngIf="table.status === 'Occupied'">Occupied</span>
+        <span class="table-status other-status" *ngIf="table.status !== 'Available' && table.status !== 'Occupied'">{{ table.status }}</span>
+
+        <div class="table-actions">
+          <button class="table-edit-button" type="button" (click)="editTable(table)">Edit</button>
+          <button class="table-delete-button" type="button" (click)="deleteTable(table.id)">Delete</button>
+          <button class="table-available-button" type="button" (click)="changeTableStatus(table.id, 'Available')">Set Available</button>
+          <button class="table-occupied-button" type="button" (click)="changeTableStatus(table.id, 'Occupied')">Set Occupied</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+  <p class="table-empty" *ngIf="!loading && !errorMessage && tables.length === 0">No restaurant tables found.</p>
+</main>

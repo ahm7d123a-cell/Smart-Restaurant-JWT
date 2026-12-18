@@ -1,0 +1,33 @@
+<main class="login-page">
+  <section class="login-photo" aria-label="Warmly lit restaurant interior">
+    <div class="login-brand">
+      <div class="login-brand-heading">
+        <img src="/assets/images/logo/smart-restaurant-logo.svg" alt="">
+        <h1>Smart Restaurant</h1>
+      </div>
+      <p>Restaurant Management System</p>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+      <p class="login-subtitle">Sign in to manage your restaurant</p>
+
+      <form class="login-form" *ngIf="!authService.isLoggedIn()" (ngSubmit)="login()" #loginForm="ngForm">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" autocomplete="username"
+               placeholder="Enter your username" required [(ngModel)]="username" [readonly]="loading">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" autocomplete="current-password"
+               placeholder="Enter your password" required [(ngModel)]="password" [readonly]="loading">
+
+        <button type="submit" [disabled]="loginForm.invalid || loading">Sign In</button>
+        <p *ngIf="loading" role="status">Checking credentials...</p>
+        <p *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+      </form>
+      <p class="login-success" *ngIf="authService.isLoggedIn()" role="status">Login successful.</p>
+    </div>
+  </section>
+</main>

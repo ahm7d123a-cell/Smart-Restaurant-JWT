@@ -1,0 +1,23 @@
+.order-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.orders-page .order-edit-button {
+  border-color: #D4AF37;
+  background: transparent;
+  color: #D4AF37;
+}
+
+.orders-page .order-delete-button {
+  border-color: #EF5350;
+  background: #EF5350;
+  color: #121212;
+}
+
+.assigned-table-id {
+  margin: 8px 0 0;
+  color: #B0B0B0;
+}

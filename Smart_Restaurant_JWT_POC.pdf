@@ -1,0 +1,178 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 996 >>
+stream
+BT
+/F1 20 Tf
+52 748 Td
+(Smart Restaurant JWT Authentication) Tj
+/F1 11 Tf
+0 -32 Td
+(University Bonus - Proof of Concept) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Project overview) Tj
+0 -18 Td
+(A Spring Boot REST backend and Angular 14 frontend for restaurant) Tj
+0 -18 Td
+(management. This proof of concept demonstrates replacing HTTP Basic) Tj
+0 -18 Td
+(authentication with signed, stateless JWT Bearer authentication.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Implementation summary) Tj
+0 -18 Td
+(- Spring Security OAuth2 Resource Server validates JWTs.) Tj
+0 -18 Td
+(- Nimbus JOSE JWT signs tokens with HS256.) Tj
+0 -18 Td
+(- Authentication uses existing in-memory ADMIN and USER accounts.) Tj
+0 -18 Td
+(- BCrypt verifies the account passwords.) Tj
+0 -18 Td
+(- Tokens are held in frontend memory and expire after one hour.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(The JWT copy is separate from the original Smart Restaurant project.) Tj
+0 -18 Td
+(The database schema and restaurant business logic remain unchanged.) Tj
+0 -18 Td
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1062 >>
+stream
+BT
+/F1 20 Tf
+52 748 Td
+(Authentication flow and token contents) Tj
+/F1 11 Tf
+0 -32 Td
+(1. The client sends username and password to POST /auth/login.) Tj
+0 -18 Td
+(2. Spring Security authenticates the account with BCrypt.) Tj
+0 -18 Td
+(3. The backend creates and returns a signed access token.) Tj
+0 -18 Td
+(4. Angular stores the token and role in memory only.) Tj
+0 -18 Td
+(5. The interceptor adds Authorization: Bearer <token> to protected) Tj
+0 -18 Td
+(   project API calls on localhost:8081.) Tj
+0 -18 Td
+(6. Spring Security verifies the token signature and expiration.) Tj
+0 -18 Td
+(7. Logout or a protected API 401 clears the in-memory login.) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(JWT claims) Tj
+0 -18 Td
+(- sub: authenticated username) Tj
+0 -18 Td
+(- role: ADMIN or USER) Tj
+0 -18 Td
+(- iat: issued-at timestamp) Tj
+0 -18 Td
+(- exp: expiration timestamp \(one hour after issue\)) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(The HS256 signing key is supplied through JWT_SECRET as Base64-encoded) Tj
+0 -18 Td
+(random bytes. It is never embedded in the source code.) Tj
+0 -18 Td
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1052 >>
+stream
+BT
+/F1 20 Tf
+52 748 Td
+(Permissions and verification) Tj
+/F1 11 Tf
+0 -32 Td
+(ADMIN permissions) Tj
+0 -18 Td
+(- Customers and restaurant tables) Tj
+0 -18 Td
+(- Full menu item management) Tj
+0 -18 Td
+(- Orders and order items) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(USER permissions) Tj
+0 -18 Td
+(- Read-only menu item access) Tj
+0 -18 Td
+(- Orders and order items) Tj
+0 -18 Td
+(- Customer and table management requests are forbidden) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Recorded authentication checks) Tj
+0 -18 Td
+(- ADMIN login: HTTP 200; Customers read: HTTP 200) Tj
+0 -18 Td
+(- USER login: HTTP 200; Customers read: HTTP 403) Tj
+0 -18 Td
+(- USER Menu Items and Orders reads: HTTP 200) Tj
+0 -18 Td
+(- Invalid credentials, missing token, tampered token: HTTP 401) Tj
+0 -18 Td
+(- HTTP Basic authentication: HTTP 401) Tj
+0 -18 Td
+(- ADMIN and USER role claims verified; token lifetime: 3600 seconds) Tj
+0 -18 Td
+() Tj
+0 -18 Td
+(Verification used the copied backend on port 8081. No database records) Tj
+0 -18 Td
+(were changed during authentication testing.) Tj
+0 -18 Td
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000001369 00000 n 
+0000001495 00000 n 
+0000002608 00000 n 
+0000002734 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+3837
+%%EOF
